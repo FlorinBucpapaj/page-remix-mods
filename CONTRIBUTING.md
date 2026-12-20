@@ -98,3 +98,7 @@ sorted, as computed by the extension's `fingerprint()`.
 
 By contributing you agree to license your contribution under the
 [Apache License 2.0](LICENSE).
+
+## Review
+
+`main` is protected: every change arrives as a pull request, needs passing checks and an approving review from the maintainer (see `.github/CODEOWNERS`), and can't be force-pushed or deleted.
