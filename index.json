@@ -648,28 +648,6 @@
       "fingerprint": "cbe7-f8ec-c761-8c4d",
       "runsCode": false,
       "official": true
-    },
-    {
-      "id": "e2e-check-temporary",
-      "name": "Temporary end-to-end check (being removed)",
-      "description": "A temporary copy of the Hacker News starter mod, used once to test installing from the library. It will be removed in the next commit.",
-      "author": "Page Remix maintainers",
-      "version": "0.1.0",
-      "tags": [
-        "hackernews",
-        "comments",
-        "focus",
-        "distraction",
-        "hide"
-      ],
-      "extends": null,
-      "sites": [
-        "https://news.ycombinator.com"
-      ],
-      "file": "mods/e2e-check-temporary.sitemod.json",
-      "fingerprint": "1f46-d77c-d8f1-b130",
-      "runsCode": false,
-      "official": false
     }
   ]
 }
