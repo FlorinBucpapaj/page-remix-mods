@@ -1,0 +1,653 @@
+{
+  "format": "sitemod-registry/1",
+  "mods": [
+    {
+      "id": "amazon-hide-sponsored",
+      "name": "Amazon: hide sponsored results and ad carousels",
+      "description": "Hides sponsored products in search results, the sponsored brand banners, video ads and carousels between them, and the sponsored product carousels and ad slots on product pages. Matched by Amazon's own ad markup rather than the word \"Sponsored\". Each part can be turned off on its own. Built for amazon.com.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "amazon",
+        "shopping",
+        "sponsored",
+        "ads",
+        "hide",
+        "clean"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.amazon.com"
+      ],
+      "file": "mods/amazon-hide-sponsored.sitemod.json",
+      "fingerprint": "7ef6-19fb-dcb7-3d7d",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "amazon-price-history-chart",
+      "name": "Amazon: price history chart on hover",
+      "description": "Rest the pointer on a price, on a product page or in search results, to see that product's Amazon price history as a chart from camelcamelcamel.com. Hovering sends the product's ASIN to camelcamelcamel.com to load the image. Products camelcamelcamel doesn't track show an empty chart. Built for amazon.com.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "amazon",
+        "shopping",
+        "price",
+        "price-history",
+        "deals",
+        "hover"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.amazon.com"
+      ],
+      "file": "mods/amazon-price-history-chart.sitemod.json",
+      "fingerprint": "665b-a846-396f-ce31",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "amazon-price-log",
+      "name": "Amazon: price log for products you view",
+      "description": "Every time you look at a product page, saves its ASIN, title and the price Amazon shows you, on this device only. The report lists each product with its latest, lowest and highest price seen, and which prices changed between your visits. Only products you open are logged; nothing is fetched in the background. Built for amazon.com.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "amazon",
+        "shopping",
+        "price",
+        "price-history",
+        "deals"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.amazon.com"
+      ],
+      "file": "mods/amazon-price-log.sitemod.json",
+      "fingerprint": "f425-b43c-7c80-207d",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "github-hide-bot-noise",
+      "name": "GitHub: hide bot comments in issues and pull requests",
+      "description": "Hides comments posted by GitHub Apps (bots such as github-actions, dependabot, codecov, vercel or netlify) in issue and pull request conversations, and bot events such as labels added or the issue being locked. Bots are recognized by their /apps/ profile link, so people's comments are never hidden. Each part can be turned off on its own. Nothing is sent anywhere.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "github",
+        "bots",
+        "issues",
+        "pull-requests",
+        "clean",
+        "hide"
+      ],
+      "extends": null,
+      "sites": [
+        "https://github.com"
+      ],
+      "file": "mods/github-hide-bot-noise.sitemod.json",
+      "fingerprint": "8523-75b8-6b43-d5f4",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "github-repo-time",
+      "name": "GitHub: repos you spend time in",
+      "description": "Counts, on this device only, how long you spend in each GitHub repository and in which part of it (code, issues, pull requests, actions and so on), plus when you're on GitHub. Only repository pages are counted, while the tab is in front. The repo name and section come from the page address. Nothing is sent anywhere.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "github",
+        "repos",
+        "time",
+        "issues",
+        "pull-requests",
+        "history"
+      ],
+      "extends": null,
+      "sites": [
+        "https://github.com"
+      ],
+      "file": "mods/github-repo-time.sitemod.json",
+      "fingerprint": "0962-3363-8f18-f1d9",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "global-hide-promotions",
+      "name": "Hide ads and newsletter pop-ups",
+      "description": "Hides common banner ad slots and newsletter pop-ups on the page. Some sites use different labels or may keep scrolling locked. Ad requests and new windows are unaffected.",
+      "author": null,
+      "version": "0.1.0",
+      "tags": [
+        "global",
+        "adblock",
+        "popup",
+        "ads",
+        "newsletter"
+      ],
+      "extends": null,
+      "sites": [
+        "*://*"
+      ],
+      "file": "mods/global-hide-promotions.sitemod.json",
+      "fingerprint": "6b1f-4873-5046-cc8c",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "global-watch-time",
+      "name": "Total watch time",
+      "description": "See how much video you watch across all websites in one local report. Counts visible tabs with a playing video, including autoplay.",
+      "author": null,
+      "version": "0.1.0",
+      "tags": [
+        "global",
+        "watchtime",
+        "video",
+        "history"
+      ],
+      "extends": null,
+      "sites": [
+        "*://*"
+      ],
+      "file": "mods/global-watch-time.sitemod.json",
+      "fingerprint": "3b61-5d45-8929-a0f5",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "global-watch-time-sites",
+      "name": "Watch time by website",
+      "description": "Break down Total watch time by website. Uses the same saved history, including videos you watched before installing this add-on.",
+      "author": null,
+      "version": "0.1.0",
+      "tags": [
+        "global",
+        "watchtime",
+        "video",
+        "breakdown"
+      ],
+      "extends": "global-watch-time",
+      "sites": [
+        "*://*"
+      ],
+      "file": "mods/global-watch-time-sites.sitemod.json",
+      "fingerprint": "4257-9176-968f-a83f",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "google-search-clean-up",
+      "name": "Google Search: hide AI Overviews and ads",
+      "description": "Hides the AI Overview box, the AI Mode tab and sponsored results on google.com searches, and adds a \"Web only\" button that switches to Google's plain list of links. Each part can be turned off on its own. Works on www.google.com only.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "google",
+        "search",
+        "ai-overview",
+        "ads",
+        "clean"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.google.com"
+      ],
+      "file": "mods/google-search-clean-up.sitemod.json",
+      "fingerprint": "32c1-e86d-959c-d029",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "google-search-fewer-extras",
+      "name": "Google Search: hide People also ask, videos and related searches",
+      "description": "Hides the boxes Google mixes into the results: People also ask, the Videos and Short videos carousels, the Images strip, and the People also search for list at the bottom. Ordinary web results stay. Each part can be turned off on its own. Works on www.google.com only.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "google",
+        "search",
+        "clean",
+        "videos",
+        "people-also-ask",
+        "hide"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.google.com"
+      ],
+      "file": "mods/google-search-fewer-extras.sitemod.json",
+      "fingerprint": "6c38-d0fa-ec47-73b3",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "google-search-recent-results",
+      "name": "Google Search: one-click recent results",
+      "description": "Adds \"Past week\" and \"Past year\" buttons next to Tools on google.com searches, so you can limit results to recent pages without opening the Tools menu. They press Google's own time filters. Google no longer sorts web results by date; these filters are the closest it offers. Works on www.google.com only.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "google",
+        "search",
+        "date",
+        "recent",
+        "filter",
+        "button"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.google.com"
+      ],
+      "file": "mods/google-search-recent-results.sitemod.json",
+      "fingerprint": "a8d7-431b-b7d9-30fa",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "hackernews-hide-comments",
+      "name": "Hacker News: read without comments",
+      "description": "Hides the comment threads on story pages and the comment counts in story lists, for reading links without the discussion. Each part can be turned off on its own. A \"|\" separator stays where a comment count was.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "hackernews",
+        "comments",
+        "focus",
+        "distraction",
+        "hide"
+      ],
+      "extends": null,
+      "sites": [
+        "https://news.ycombinator.com"
+      ],
+      "file": "mods/hackernews-hide-comments.sitemod.json",
+      "fingerprint": "72af-2a85-3e0a-4033",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "hackernews-reading-insights",
+      "name": "Hacker News: threads and sites you spend time on",
+      "description": "Counts, on this device only, how long you spend in Hacker News comment threads and on story lists, which threads and linked sites get your time, and when you read. Only time on news.ycombinator.com is counted, while the tab is in front. Nothing is sent anywhere.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "hackernews",
+        "reading",
+        "time",
+        "domains",
+        "threads",
+        "history"
+      ],
+      "extends": null,
+      "sites": [
+        "https://news.ycombinator.com"
+      ],
+      "file": "mods/hackernews-reading-insights.sitemod.json",
+      "fingerprint": "c1fc-3062-546a-d9e6",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "hackernews-tidy-front-page",
+      "name": "Hacker News: skip paywalls and job ads, peek at comments",
+      "description": "In story lists, hides stories from nytimes.com, wsj.com, bloomberg.com, ft.com, economist.com, washingtonpost.com, newyorker.com, theatlantic.com, wired.com, businessinsider.com, theinformation.com, latimes.com, hbr.org and telegraph.co.uk (mostly paywalled), and the YC job ads. Resting the pointer on a \"comments\" link shows the thread in a small preview. Each part can be turned off on its own.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "hackernews",
+        "paywall",
+        "jobs",
+        "preview",
+        "clean",
+        "hide"
+      ],
+      "extends": null,
+      "sites": [
+        "https://news.ycombinator.com"
+      ],
+      "file": "mods/hackernews-tidy-front-page.sitemod.json",
+      "fingerprint": "03a6-4f04-0c20-ae91",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "kick-followed-and-chat",
+      "name": "Kick: followed channels and chat",
+      "description": "See your followed channels' latest captured live status, viewers, titles and categories. Count successful chat messages you send after installation by chatroom and day.",
+      "author": "Generated with Codex from a recording, reviewed",
+      "version": "0.1.0",
+      "tags": [
+        "followed",
+        "live",
+        "categories",
+        "chat",
+        "messages"
+      ],
+      "extends": null,
+      "sites": [
+        "https://kick.com"
+      ],
+      "file": "mods/kick-followed-and-chat.sitemod.json",
+      "fingerprint": "af91-c476-21a8-9a52",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "linkedin-hide-promoted",
+      "name": "LinkedIn: hide promoted posts, ads and upsells",
+      "description": "Hides promoted posts in the feed, ad slots in the side columns, and app and Premium upsell banners. Matched by LinkedIn's own ad markup rather than the word \"Promoted\", so it works in any language. Each part can be turned off on its own. The feed needs you signed in, so these selectors were not checked on a signed-in feed and may need updating when LinkedIn changes its page. \"Suggested\" posts carry no marker apart from the label text, so they are not hidden.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "linkedin",
+        "feed",
+        "promoted",
+        "ads",
+        "hide",
+        "clean"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.linkedin.com"
+      ],
+      "file": "mods/linkedin-hide-promoted.sitemod.json",
+      "fingerprint": "f229-8253-c346-2497",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "linkedin-jobs-viewed",
+      "name": "LinkedIn: jobs you looked at",
+      "description": "Keeps a private log, on this device only, of the job postings you open on LinkedIn: job ID, title, company and location, plus how long you spent on each. The report shows which companies you look at most and how many jobs you open per day. Checked on public job pages while signed out. The signed-in job view uses other markup, which was not checked, so titles or companies may be missing there.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "linkedin",
+        "jobs",
+        "job-search",
+        "history",
+        "companies"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.linkedin.com"
+      ],
+      "file": "mods/linkedin-jobs-viewed.sitemod.json",
+      "fingerprint": "663e-36cc-6c45-d133",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "reddit-subreddit-insights",
+      "name": "Reddit: where your attention goes",
+      "description": "Which subreddits you upvote, comment, post and save in most, how your activity changes over time, and which subscriptions you never engage with.",
+      "author": "Site Mods starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "subreddits",
+        "upvotes",
+        "comments",
+        "saved",
+        "subscriptions",
+        "activity"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.reddit.com",
+        "https://old.reddit.com"
+      ],
+      "file": "mods/reddit-subreddit-insights.sitemod.json",
+      "fingerprint": "9768-c31d-0837-5898",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "twitch-sidebar-thumbnails",
+      "name": "Twitch: sidebar thumbnails",
+      "description": "Hover a channel in the left sidebar to see a still thumbnail of the stream. Lighter than a video preview.",
+      "author": "Site Mods",
+      "version": "0.1.0",
+      "tags": [
+        "sidebar",
+        "preview",
+        "thumbnail",
+        "hover",
+        "image"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.twitch.tv"
+      ],
+      "file": "mods/twitch-sidebar-thumbnails.sitemod.json",
+      "fingerprint": "4986-13e6-2e47-38e1",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "twitch-ui-tweaks",
+      "name": "Twitch: live previews and a Clip button",
+      "description": "Hover a channel in the left sidebar to watch a muted live preview, and get a Clip button next to Follow under the stream.",
+      "author": "Site Mods",
+      "version": "0.1.6",
+      "tags": [
+        "sidebar",
+        "preview",
+        "video",
+        "hover",
+        "clip",
+        "button"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.twitch.tv"
+      ],
+      "file": "mods/twitch-ui-tweaks.sitemod.json",
+      "fingerprint": "b3ae-1bb6-fb02-7187",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "twitch-uptime-title",
+      "name": "Twitch: stream uptime in the tab title",
+      "description": "Shows how long a stream has been live at the start of its tab title, so you can see it from other tabs. An example of a mod that runs code.",
+      "author": "Site Mods",
+      "version": "0.1.0",
+      "tags": [
+        "uptime",
+        "tab-title",
+        "example",
+        "script"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.twitch.tv"
+      ],
+      "file": "mods/twitch-uptime-title.sitemod.json",
+      "fingerprint": "aa1d-ba1b-40dc-afc3",
+      "runsCode": true,
+      "official": true
+    },
+    {
+      "id": "twitch-watch-extras",
+      "name": "Twitch watch insights: details",
+      "description": "Add-on for “Twitch: what you actually watch”: a channel table with days watched and last seen, your most watched stream titles, and late-night watching.",
+      "author": "Site Mods",
+      "version": "0.1.0",
+      "tags": [
+        "watch-time",
+        "titles",
+        "night",
+        "add-on"
+      ],
+      "extends": "twitch-watch-insights",
+      "sites": [
+        "https://www.twitch.tv"
+      ],
+      "file": "mods/twitch-watch-extras.sitemod.json",
+      "fingerprint": "f872-f153-b9ad-ae1f",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "twitch-watch-insights",
+      "name": "Twitch: what you actually watch",
+      "description": "Counts, on this device only, how long you watch each channel and category and when you watch. Twitch doesn't show viewers this, so the report fills in as you watch.",
+      "author": "Site Mods starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "watch-time",
+        "streams",
+        "channels",
+        "categories",
+        "history"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.twitch.tv"
+      ],
+      "file": "mods/twitch-watch-insights.sitemod.json",
+      "fingerprint": "8515-c893-4faf-d50d",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "wikipedia-reading-insights",
+      "name": "Wikipedia: what you read",
+      "description": "Counts, on this device only, how long English Wikipedia articles stay open in front of you, so you can see which articles and topics you actually read and when. Time counts only while the tab is visible.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "wikipedia",
+        "reading",
+        "history",
+        "articles",
+        "learning"
+      ],
+      "extends": null,
+      "sites": [
+        "https://en.wikipedia.org"
+      ],
+      "file": "mods/wikipedia-reading-insights.sitemod.json",
+      "fingerprint": "bddc-0ad3-1178-164c",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "x-engagement-insights",
+      "name": "X: who you engage with",
+      "description": "Which accounts you like and bookmark most, and what your home timeline is made of. Built only from responses X already loads while you scroll, so it makes no extra requests to X.",
+      "author": "Site Mods starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "likes",
+        "bookmarks",
+        "timeline",
+        "ads",
+        "authors",
+        "twitter"
+      ],
+      "extends": null,
+      "sites": [
+        "https://x.com"
+      ],
+      "file": "mods/x-engagement-insights.sitemod.json",
+      "fingerprint": "251f-f49b-4151-43c8",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "youtube-clean-up",
+      "name": "YouTube: hide Shorts and end-screen cards",
+      "description": "Hides Shorts shelves on the home page and in search, the Shorts link in the side menu, and the cards that cover the end of a video. Each part can be turned off on its own. The Shorts link is found by its English label.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "youtube",
+        "shorts",
+        "distraction",
+        "clean",
+        "hide"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.youtube.com"
+      ],
+      "file": "mods/youtube-clean-up.sitemod.json",
+      "fingerprint": "62b7-3cbf-c76a-3c6d",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "youtube-focus-mode",
+      "name": "YouTube: focus mode",
+      "description": "Hides the recommended-video feed on the home page, the recommendations beside a video, the comments, and the grid of suggested videos when a video ends. Search, subscriptions and your playlists stay. Each part can be turned off on its own. It doesn't stop autoplay; turn that off in the player.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "youtube",
+        "focus",
+        "recommendations",
+        "distraction",
+        "comments"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.youtube.com"
+      ],
+      "file": "mods/youtube-focus-mode.sitemod.json",
+      "fingerprint": "e6e9-e4eb-a9b8-abf5",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "youtube-tidy-menu",
+      "name": "YouTube: trim the side menu and video buttons",
+      "description": "Hides the Explore links (Music, Live, Gaming, News and the like) and the other-YouTube-apps links in the side menu, the legal and help footer under the menu, and the Download, Clip and Thanks buttons under videos. Home, Shorts, Subscriptions and your library stay. Each part can be turned off on its own.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "youtube",
+        "clean",
+        "menu",
+        "sidebar",
+        "buttons",
+        "hide"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.youtube.com"
+      ],
+      "file": "mods/youtube-tidy-menu.sitemod.json",
+      "fingerprint": "b287-0ffc-c781-106a",
+      "runsCode": false,
+      "official": true
+    },
+    {
+      "id": "youtube-watch-insights",
+      "name": "YouTube: videos vs Shorts, and who you watch",
+      "description": "Counts, on this device only, how long you spend on videos and on Shorts, which channels get your time, and when you watch. The report fills in as you watch.",
+      "author": "Page Remix starter pack",
+      "version": "0.1.0",
+      "tags": [
+        "youtube",
+        "watch-time",
+        "shorts",
+        "channels",
+        "history"
+      ],
+      "extends": null,
+      "sites": [
+        "https://www.youtube.com"
+      ],
+      "file": "mods/youtube-watch-insights.sitemod.json",
+      "fingerprint": "cbe7-f8ec-c761-8c4d",
+      "runsCode": false,
+      "official": true
+    }
+  ]
+}

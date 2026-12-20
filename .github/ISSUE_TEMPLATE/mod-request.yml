@@ -1,0 +1,28 @@
+name: Mod request
+description: Ask for a mod that doesn't exist yet.
+title: "Mod request: "
+labels: [mod request]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Website
+      description: Which site is it for? (or "all websites")
+      placeholder: https://www.youtube.com
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it show or change?
+      description: Describe it the way you would to a friend. Screenshots help, but crop out anything personal.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Anything you tried
+      description: Similar mods in the library, or what Ask AI built so far (paste a share code if you have one).
+  - type: markdown
+    attributes:
+      value: Please don't paste usernames, account ids, cookies or other personal details. This repository is public.

@@ -1,0 +1,4 @@
+validate.log
+_site/
+_validator/
+node_modules/

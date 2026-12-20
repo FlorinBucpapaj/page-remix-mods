@@ -1,0 +1,122 @@
+name: Check mods
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The validator comes from the extension's own repository, pinned to a
+  # commit, so CI applies exactly the rules a released extension applies.
+  # Bump it when a new extension version changes the mod format.
+  PAGE_REMIX_REPO: FlorinBucpapaj/page-remix
+  PAGE_REMIX_REF: bd251aaf7daeb776e9ef5231e94a07a20d3f0e09 # v0.2.0
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # only used on main, to commit a rebuilt index.json
+      pull-requests: write # only used to add the runs-code label
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the validator (Page Remix at a pinned commit)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PAGE_REMIX_REPO }}
+          ref: ${{ env.PAGE_REMIX_REF }}
+          path: _validator
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: _validator/package-lock.json
+
+      - name: Install the validator
+        working-directory: _validator
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validate mods and rebuild index.json
+        id: validate
+        run: |
+          cp index.json "$RUNNER_TEMP/index.committed.json"
+          VALIDATOR=_validator bash tools/check.sh
+          ws="$GITHUB_WORKSPACE/"
+          # Similar mods and mods that run code, as annotations on the run.
+          grep '^similar ' validate.log | sed 's/^/::warning title=Similar mods::/' || true
+          awk -v ws="$ws" '/^ok /{f=$2; sub(ws, "", f)} /REVIEW: runs code/{sub(/^ +/, ""); print "::warning file=" f ",title=Runs code::" $0}' validate.log
+          if grep -q 'REVIEW: runs code' validate.log; then echo "runs_code=true" >> "$GITHUB_OUTPUT"; fi
+          {
+            echo '### Mod check'
+            echo '```'
+            sed "s#$ws##g" validate.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Is index.json up to date?
+        id: index
+        run: |
+          if diff -q "$RUNNER_TEMP/index.committed.json" index.json > /dev/null; then
+            echo "index.json is up to date."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=index.json::index.json is rebuilt automatically when this is merged into main. You don't need to commit it."
+            diff -u "$RUNNER_TEMP/index.committed.json" index.json | head -80 || true
+          fi
+
+      - name: Label pull requests that add code
+        if: github.event_name == 'pull_request' && steps.validate.outputs.runs_code == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create runs-code --color D93F0B --description "A mod in this PR runs JavaScript: a maintainer reads every line" 2>/dev/null || true
+          gh pr edit ${{ github.event.pull_request.number }} --add-label runs-code
+
+      - name: Commit the rebuilt index.json (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.index.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.json
+          git commit -m 'Rebuild index.json'
+          git push
+
+      - name: Assemble the published site (main only)
+        id: publish
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir _site
+          cp -r site/. _site/
+          cp -r index.json mods LICENSE _site/
+          touch _site/.nojekyll
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - if: steps.publish.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Page Remix mod library</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.45; }
+  input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; border-radius: 8px; border: 1px solid #8886; }
+  .mod { border: 1px solid #8884; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .mod h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .meta { font-size: .85rem; opacity: .75; }
+  .badge { display: inline-block; font-size: .75rem; padding: 1px 7px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; border: 1px solid #8886; }
+  .code { border-color: #d93f0b; color: #d93f0b; }
+  a { color: #2f6fd6; }
+  code { font-size: .85em; }
+</style>
+</head>
+<body>
+<h1>Page Remix mod library</h1>
+<p>Mods for the <a href="https://github.com/FlorinBucpapaj/page-remix">Page Remix</a> browser extension.
+Open <strong>Gallery</strong> in the extension to install them, or download a file and open it in <strong>Import</strong>.
+Every mod is reviewed in a pull request on <a href="https://github.com/FlorinBucpapaj/page-remix-mods">GitHub</a>,
+where you can also <a href="https://github.com/FlorinBucpapaj/page-remix-mods#submit-a-mod">submit your own</a>.</p>
+<p class="meta">This page is the published copy of <code>index.json</code> and <code>mods/</code>. It sets no cookies and has no analytics.</p>
+<input id="q" type="search" placeholder="Search by name, site or tag" aria-label="Search mods">
+<p id="count" class="meta"></p>
+<div id="list"></div>
+<script>
+const repo = 'https://github.com/FlorinBucpapaj/page-remix-mods';
+const host = (o) => o === '*://*' ? 'All websites' : o.replace(/^https?:\/\//, '');
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+fetch('index.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ mods }) => {
+  const list = document.getElementById('list');
+  const render = () => {
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    const shown = mods.filter((m) => !q || [m.id, m.name, m.description, ...m.tags, ...m.sites].join(' ').toLowerCase().includes(q));
+    document.getElementById('count').textContent = `${shown.length} of ${mods.length} mods`;
+    list.replaceChildren(...shown.map((m) => el('div', { className: 'mod' },
+      el('h2', {}, m.name,
+        m.official ? el('span', { className: 'badge', textContent: 'starter pack' }) : null,
+        m.runsCode ? el('span', { className: 'badge code', textContent: 'runs code' }) : null,
+        m.extends ? el('span', { className: 'badge', textContent: `add-on for ${m.extends}` }) : null),
+      el('div', {}, m.description),
+      el('div', { className: 'meta' }, `${m.sites.map(host).join(', ')} · v${m.version} · fingerprint ${m.fingerprint} · `,
+        el('a', { href: `${repo}/blob/main/${m.file}`, textContent: 'view on GitHub' }), ' · ',
+        el('a', { href: m.file, download: `${m.id}.sitemod.json`, textContent: 'download' })),
+    )));
+  };
+  document.getElementById('q').addEventListener('input', render);
+  render();
+}).catch(() => { document.getElementById('count').textContent = 'Could not load index.json.'; });
+</script>
+</body>
+</html>

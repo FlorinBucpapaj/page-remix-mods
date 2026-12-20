@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A bug in the extension itself
+    url: https://github.com/FlorinBucpapaj/page-remix/issues
+    about: Problems with Page Remix (not with one mod) go to the extension's repository.

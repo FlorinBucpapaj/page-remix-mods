@@ -1,0 +1,41 @@
+name: Mod broken on a site
+description: A mod in the library stopped working, or does something it shouldn't.
+title: "Broken: "
+labels: [broken]
+body:
+  - type: input
+    id: mod
+    attributes:
+      label: Mod id
+      description: The file name without .sitemod.json, e.g. youtube-clean-up
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Mod version and extension version
+      placeholder: mod 0.1.0, Page Remix 0.2.0
+  - type: input
+    id: url
+    attributes:
+      label: Page where it breaks
+      description: Remove anything personal from the address.
+      placeholder: https://www.youtube.com/watch
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options: [Chrome, Edge, Other Chromium browser]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+      description: Error messages from the report help. Crop screenshots to the problem.
+    validations:
+      required: true
+  - type: checkboxes
+    id: misuse
+    attributes:
+      label: Is the mod doing something its description doesn't say?
+      options:
+        - label: Yes, it reads, sends or changes more than it says (a maintainer looks at these first)
