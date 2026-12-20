@@ -24,17 +24,17 @@ jobs:
     outputs:
       publish: ${{ steps.publish.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Get the validator (Page Remix at a pinned commit)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ env.PAGE_REMIX_REPO }}
           ref: ${{ env.PAGE_REMIX_REF }}
           path: _validator
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
