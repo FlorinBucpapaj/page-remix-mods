@@ -13,7 +13,7 @@ env:
   # commit, so CI applies exactly the rules a released extension applies.
   # Bump it when a new extension version changes the mod format.
   PAGE_REMIX_REPO: FlorinBucpapaj/page-remix
-  PAGE_REMIX_REF: bd251aaf7daeb776e9ef5231e94a07a20d3f0e09 # v0.2.0
+  PAGE_REMIX_REF: 6e2a5cb58eb418a161678cbcc6bbeeb3353df12d # v0.3.0
 
 jobs:
   check:
