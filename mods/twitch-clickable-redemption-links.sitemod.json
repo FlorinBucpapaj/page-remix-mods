@@ -1,0 +1,36 @@
+{
+  "author": "Generated with Claude Code",
+  "datasets": {},
+  "description": "Turns web addresses that viewers type into channel-points redemptions into clickable links (opening in a new tab) in the Creator Dashboard, Stream Manager, reward queue popouts and Mod View.",
+  "format": "sitemod/1",
+  "id": "twitch-clickable-redemption-links",
+  "name": "Twitch: clickable links in reward redemptions",
+  "patches": {
+    "linkify": {
+      "code": "// Turns plain-text web addresses (e.g. in channel-points redemption text)\n// into clickable links that open in a new tab.\n// Only active on the Creator Dashboard, popouts and Mod View.\n\nconst ACTIVE_RE = /^https:\\/\\/(dashboard\\.twitch\\.tv\\/|www\\.twitch\\.tv\\/(popout|moderator)\\/)/;\nconst URL_RE = /\\b(?:https?:\\/\\/|www\\.)[^\\s<>\"']+|\\b(?:[a-z0-9-]+\\.)+[a-z]{2,}\\/[^\\s<>\"']*/gi;\nconst SKIP = \"a, input, textarea, script, style, noscript, svg, [contenteditable], [contenteditable] *\";\nconst done = new WeakMap(); // text node -> { value, added }\n\nconst isActive = () => ACTIVE_RE.test(location.href);\n\n// Leave closing punctuation outside the link: \"example.com/x).\" -> \"example.com/x\"\nconst cleanUrl = (raw) => raw.replace(/[.,;:!?)\\]}'\"]+$/, \"\");\n\nfunction makeLink(url) {\n  const a = document.createElement(\"a\");\n  a.href = /^https?:\\/\\//i.test(url) ? url : \"https://\" + url;\n  a.textContent = url;\n  a.target = \"_blank\";\n  a.rel = \"noopener noreferrer\";\n  a.style.cssText = \"color: #bf94ff; text-decoration: underline; cursor: pointer;\";\n  // Don't let the click also open/select the redemption card behind it\n  a.addEventListener(\"click\", (e) => e.stopPropagation());\n  return a;\n}\n\nfunction linkify(node) {\n  // If Twitch changed this text after we linkified it, undo our part first\n  const prev = done.get(node);\n  if (prev) {\n    if (prev.value === node.nodeValue) return;\n    prev.added.forEach((n) => n.remove());\n    done.delete(node);\n  }\n  const text = node.nodeValue;\n  if (!text || text.indexOf(\".\") === -1) return;\n  const parent = node.parentElement;\n  if (!parent || parent.closest(SKIP)) return;\n\n  const parts = [];\n  let last = 0;\n  for (const m of text.matchAll(URL_RE)) {\n    const url = cleanUrl(m[0]);\n    if (!url) continue;\n    parts.push(text.slice(last, m.index), { url });\n    last = m.index + url.length;\n  }\n  if (!parts.length) return;\n  parts.push(text.slice(last));\n\n  // Keep the original text node (Twitch still owns it) and add the rest after it\n  const added = [];\n  let after = node;\n  const insert = (n) => { after.after(n); after = n; added.push(n); };\n  node.nodeValue = parts[0];\n  for (const p of parts.slice(1)) {\n    if (typeof p === \"string\") { if (p) insert(document.createTextNode(p)); }\n    else insert(makeLink(p.url));\n  }\n  done.set(node, { value: node.nodeValue, added });\n}\n\nfunction scan(root) {\n  if (root.nodeType === Node.TEXT_NODE) return linkify(root);\n  if (root.nodeType !== Node.ELEMENT_NODE) return;\n  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);\n  const nodes = [];\n  while (walker.nextNode()) nodes.push(walker.currentNode);\n  nodes.forEach(linkify);\n}\n\n// Twitch is a single-page app: watch for new and changed text\nconst pending = new Set();\nlet timer = 0;\nconst flush = () => {\n  timer = 0;\n  const list = [...pending];\n  pending.clear();\n  if (isActive()) list.forEach((n) => n.isConnected && scan(n));\n};\nnew MutationObserver((records) => {\n  for (const r of records) {\n    if (r.type === \"characterData\") pending.add(r.target);\n    else r.addedNodes.forEach((n) => pending.add(n));\n  }\n  if (!timer) timer = setTimeout(flush, 200);\n}).observe(document.body, { childList: true, subtree: true, characterData: true });\n\nif (isActive()) scan(document.body);\n",
+      "label": "Make plain-text links clickable in the dashboard, reward queue and Mod View",
+      "runAt": "idle",
+      "type": "script",
+      "world": "isolated"
+    }
+  },
+  "setup": [
+    {
+      "text": "Open Stream Manager (or the reward queue). Links in redemption text become clickable and open in a new tab.",
+      "url": "https://dashboard.twitch.tv/stream-manager"
+    }
+  ],
+  "sites": [
+    "https://www.twitch.tv/*",
+    "https://dashboard.twitch.tv/*"
+  ],
+  "sources": {},
+  "tags": [
+    "channel-points",
+    "rewards",
+    "links",
+    "dashboard",
+    "streamer"
+  ],
+  "version": "0.1.0"
+}
